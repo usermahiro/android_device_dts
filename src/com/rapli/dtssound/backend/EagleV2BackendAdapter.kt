@@ -113,8 +113,8 @@ class EagleV2BackendAdapter : DtsBackendAdapter {
                 DtsRuntimeReadback(
                     hpxEnabled = effect.enabled,
                     bypassEnabled = !effect.enabled,
-                    contentModeId = config.contentMode.id,
-                    stereoModeId = config.stereoMode.id,
+                    contentModeId = config.contentMode.ordinal,
+                    stereoModeId = config.stereoMode.ordinal,
                     geqEnabled = config.geqEnabled,
                 )
             }

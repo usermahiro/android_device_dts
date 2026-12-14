@@ -11,8 +11,4 @@ public final class AudioPlaybackConfiguration {
     public int getPlayerState() {
         throw new RuntimeException("Stub!");
     }
-
-    public AudioAttributes getAudioAttributes() {
-        throw new RuntimeException("Stub!");
-    }
 }

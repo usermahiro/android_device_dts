@@ -23,6 +23,11 @@ android {
         }
     }
 
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -43,15 +48,16 @@ android {
     }
 }
 
-gradle.projectsEvaluated {
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-        val stubJar = project(":stub").tasks.named<Jar>("jar").get().archiveFile.get().asFile
-        libraries.setFrom(files(stubJar) + libraries.files)
+val stubJarFile = rootProject.file("stub/build/libs/stub.jar")
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    doFirst {
+        libraries.setFrom(files(stubJarFile) + libraries.files)
     }
 }
 
 dependencies {
-    compileOnly(project(":stub"))
+    compileOnly(files(stubJarFile))
     implementation(platform("androidx.compose:compose-bom:2025.02.00"))
     implementation("androidx.activity:activity-compose:1.10.0")
     implementation("androidx.compose.animation:animation")

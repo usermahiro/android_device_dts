@@ -404,7 +404,7 @@ fun ExpressiveDropdownItem(
                 .width(menuWidth)
                 .heightIn(max = 360.dp),
             scrollState = scrollState,
-            shape = MenuDefaults.standaloneGroupShape,
+            shape = RoundedCornerShape(16.dp),
             containerColor = cs.surfaceContainerHigh,
             tonalElevation = 0.dp,
             shadowElevation = 4.dp,
@@ -424,10 +424,10 @@ fun ExpressiveDropdownItem(
                         }
                     }
                     val itemShape = when {
-                        items.size == 1 -> MenuDefaults.standaloneItemShape
-                        index == 0 -> MenuDefaults.leadingItemShape
-                        index == items.lastIndex -> MenuDefaults.trailingItemShape
-                        else -> MenuDefaults.middleItemShape
+                        items.size == 1 -> RoundedCornerShape(12.dp)
+                        index == 0 -> RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomStart = 4.dp, bottomEnd = 4.dp)
+                        index == items.lastIndex -> RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 12.dp, bottomEnd = 12.dp)
+                        else -> RoundedCornerShape(4.dp)
                     }
                     Surface(
                         shape = itemShape,

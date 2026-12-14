@@ -111,8 +111,11 @@ class EagleV2BackendAdapter : DtsBackendAdapter {
             processingHandle = effect
             return runCatching { readbackInternal(effect, route) }.getOrElse {
                 DtsRuntimeReadback(
-                    enabled = effect.enabled,
-                    config = config,
+                    hpxEnabled = effect.enabled,
+                    bypassEnabled = !effect.enabled,
+                    contentModeId = config.contentMode.id,
+                    stereoModeId = config.stereoMode.id,
+                    geqEnabled = config.geqEnabled,
                 )
             }
         } catch (t: Throwable) {

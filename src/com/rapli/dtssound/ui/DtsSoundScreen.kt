@@ -651,18 +651,6 @@ private fun DtsHomeScreen(
             ),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        DtsStatusBanner(
-            uiState = uiState,
-            appSettings = appSettings,
-            routeLabel = routeLabel,
-            onToggleEnabled = {
-                if (uiState.effectiveState != DtsEffectiveState.UNSUPPORTED) {
-                    onToggleEnabled(!uiState.userEnabled)
-                }
-            },
-            onOpenPresetsTab = onOpenPresetsTab,
-        )
-
         ExpressiveList(
             title = stringResource(R.string.dts_section_processing),
             content = listOf(

@@ -266,66 +266,6 @@ fun DtsSettingsScreen(
             content = buildList {
                 add {
                     ExpressiveSwitchItem(
-                        icon = Icons.Filled.Image,
-                        title = "Custom Header Image",
-                        summary = if (appSettings.customHeaderUri != null) {
-                            "Custom image or GIF active"
-                        } else {
-                            "Default DTS studio banner"
-                        },
-                        checked = appSettings.customHeaderUri != null,
-                        enabled = !isSavingHeader,
-                        onCheckedChange = { checked ->
-                            if (checked) {
-                                imagePickerLauncher.launch("image/*")
-                            } else {
-                                scope.launch {
-                                    isSavingHeader = true
-                                    try {
-                                        context.clearCustomHeaderImage()
-                                        onUpdateCustomHeaderUri(null)
-                                    } catch (e: CancellationException) {
-                                        throw e
-                                    } catch (e: Exception) {
-                                        onReportError("Cannot clear header image: ${e.message}")
-                                    } finally {
-                                        isSavingHeader = false
-                                    }
-                                }
-                            }
-                        },
-                    )
-                }
-
-                if (appSettings.customHeaderUri != null) {
-                    add {
-                        ExpressiveListItem(
-                            onClick = { if (!isSavingHeader) imagePickerLauncher.launch("image/*") },
-                            headlineContent = { Text("Select Image or GIF", color = cs.onSurface) },
-                            supportingContent = { Text("Static image or animated GIF", color = cs.onSurfaceVariant) },
-                            leadingContent = {
-                                Icon(Icons.Filled.Image, contentDescription = "Select Banner", tint = cs.primary)
-                            },
-                        )
-                    }
-                }
-
-                add {
-                    ExpressiveSwitchItem(
-                        icon = Icons.Filled.ViewAgenda,
-                        title = "Classic Banner Layout",
-                        summary = if (appSettings.isClassicBanner) {
-                            "Full-width header above status cards"
-                        } else {
-                            "Split header beside status cards"
-                        },
-                        checked = appSettings.isClassicBanner,
-                        onCheckedChange = onUpdateClassicBanner,
-                    )
-                }
-
-                add {
-                    ExpressiveSwitchItem(
                         icon = Icons.Filled.ViewCarousel,
                         title = "Floating Navigation Bar",
                         summary = "Show compact floating pill bar",

@@ -103,13 +103,18 @@ class EagleV2BackendAdapter : DtsBackendAdapter {
         try {
             lastDeviceMask = deviceMask
             runCatching { effect.setIntParam(DtsEagleV2Params.SET_OUTPUT_DEVICE, deviceMask) }
-            applyConfigInternal(effect, capabilities, route, config)
+            runCatching { applyConfigInternal(effect, capabilities, route, config) }
             runCatching { effect.setIntParam(DtsEagleV2Params.DTS_EAGLE_BYPASS, 0) }
-            effect.setIntParam(DtsEagleV2Params.SET_ENABLED, 1)
+            runCatching { effect.setIntParam(DtsEagleV2Params.SET_ENABLED, 1) }
             effect.setFrameworkEnabled(true)
 
             processingHandle = effect
-            return readbackInternal(effect, route)
+            return runCatching { readbackInternal(effect, route) }.getOrElse {
+                DtsRuntimeReadback(
+                    enabled = effect.enabled,
+                    config = config,
+                )
+            }
         } catch (t: Throwable) {
             runCatching { effect.setFrameworkEnabled(false) }
             runCatching { effect.release() }
@@ -128,20 +133,17 @@ class EagleV2BackendAdapter : DtsBackendAdapter {
 
     override fun applyConfig(capabilities: DtsCapabilities, route: DtsRoute, config: DtsConfig) {
         val effect = processingHandle ?: return
-        applyConfigInternal(effect, capabilities, route, config)
+        runCatching { applyConfigInternal(effect, capabilities, route, config) }
     }
 
     override fun readbackState(route: DtsRoute): DtsRuntimeReadback? {
         val effect = processingHandle ?: return null
-        return readbackInternal(effect, route)
+        return runCatching { readbackInternal(effect, route) }.getOrNull()
     }
 
     override fun isHandleAlive(): Boolean {
         val effect = processingHandle ?: return false
-        return runCatching {
-            effect.getIntParam(DtsEagleV2Params.GET_ENABLED)
-            true
-        }.getOrDefault(false)
+        return runCatching { effect.enabled }.getOrDefault(false)
     }
 
     override fun detachCleanOff() {

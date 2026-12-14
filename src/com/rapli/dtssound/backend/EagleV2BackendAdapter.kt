@@ -102,9 +102,9 @@ class EagleV2BackendAdapter : DtsBackendAdapter {
         )
         try {
             lastDeviceMask = deviceMask
-            effect.setIntParam(DtsEagleV2Params.SET_OUTPUT_DEVICE, deviceMask)
+            runCatching { effect.setIntParam(DtsEagleV2Params.SET_OUTPUT_DEVICE, deviceMask) }
             applyConfigInternal(effect, capabilities, route, config)
-            effect.setIntParam(DtsEagleV2Params.DTS_EAGLE_BYPASS, 0)
+            runCatching { effect.setIntParam(DtsEagleV2Params.DTS_EAGLE_BYPASS, 0) }
             effect.setIntParam(DtsEagleV2Params.SET_ENABLED, 1)
             effect.setFrameworkEnabled(true)
 
@@ -122,7 +122,7 @@ class EagleV2BackendAdapter : DtsBackendAdapter {
         val effect = processingHandle ?: return
         if (lastDeviceMask != deviceMask) {
             lastDeviceMask = deviceMask
-            effect.setIntParam(DtsEagleV2Params.SET_OUTPUT_DEVICE, deviceMask)
+            runCatching { effect.setIntParam(DtsEagleV2Params.SET_OUTPUT_DEVICE, deviceMask) }
         }
     }
 
